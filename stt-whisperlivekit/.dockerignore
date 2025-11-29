@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+
+# Model files (large)
+*.pt
+*.pth
+*.onnx
+*.bin
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Documentation
+*.md
+demo.png
+architecture.png
+
+# Chrome extension
+chrome-extension/
+
+# Egg info
+*.egg-info/
+
+# Docs
+docs/
+
+# Build artifacts
+build/
+dist/

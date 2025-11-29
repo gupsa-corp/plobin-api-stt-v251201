@@ -1,0 +1,65 @@
+services:
+  whisperlivekit:
+    image: docker.io/library/stt-whisperlivekit-whisperlivekit:latest
+    container_name: stt-whisperlivekit-40002
+    ports:
+      - "${SERVICE_PORT}:8000"
+    environment:
+      - WHISPER_MODEL=${WHISPER_MODEL}
+      - WHISPER_LANGUAGE=${WHISPER_LANGUAGE}
+      - ENABLE_DIARIZATION=${ENABLE_DIARIZATION}
+      - TARGET_LANGUAGE=${TARGET_LANGUAGE}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # 모델 및 캐시 영속성
+      - huggingface-cache:/root/.cache/huggingface/hub
+      - stt-models:/app/models
+      - stt-logs:/app/logs
+      # 소스 코드 개발 모드 (운영시 제거 가능)
+      - ./whisperlivekit:/usr/local/lib/python3.13/site-packages/whisperlivekit
+      # 설정 파일들
+      - ./architecture.png:/app/architecture.png
+      - ./demo.png:/app/demo.png
+    command: >
+      --model ${WHISPER_MODEL}
+      --language ${WHISPER_LANGUAGE}
+      --host 0.0.0.0
+      --port 8000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/info"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+
+volumes:
+  huggingface-cache:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/../volumes/huggingface-cache
+  stt-models:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/../models
+  stt-logs:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/../volumes/logs

@@ -1,0 +1,53 @@
+# Large files and directories
+*.tar
+*.tar.gz
+
+# Virtual environment
+venv/
+env/
+**/venv/
+**/env/
+stt-whisperlivekit/venv/*
+
+# Large binary files
+*.so
+*.so.*
+*.pt
+*.pth
+*.onnx
+
+# CUDA/GPU libraries
+**/torch/lib/
+**/nvidia/
+**/cuda/
+**/cudnn/
+**/nccl/
+**/cufft/
+**/nvrtc/
+**/nvshmem/
+**/llvmlite/
+
+# Model files (keep structure but ignore large binaries)
+models/stt/*.pt
+models/stt/*.pth
+*.model
+*.bin
+
+# Cache and temp files
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+tmp/
+temp/
+
+# Docker volumes
+volumes/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
