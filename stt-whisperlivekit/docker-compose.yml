@@ -1,6 +1,7 @@
 services:
   whisperlivekit:
-    image: docker.io/library/stt-whisperlivekit-whisperlivekit:latest
+    build: .
+    image: stt-whisperlivekit:latest
     container_name: stt-whisperlivekit-40002
     ports:
       - "${SERVICE_PORT}:8000"
@@ -43,6 +44,10 @@ services:
           memory: 4G
         reservations:
           memory: 2G
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
 
 volumes:
   huggingface-cache:
