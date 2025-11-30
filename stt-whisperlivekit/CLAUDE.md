@@ -3,13 +3,22 @@
 ## 서비스 개요
 실시간 음성-텍스트 변환 서비스 (Speech-to-Text)
 
+**Repository**: https://github.com/gupsa-corp/plobin-api-stt-v251201
+
 ## 최초 설치 (순서대로 진행)
 
 ### 1. 사전 요구사항
 - Docker + NVIDIA Container Toolkit 설치됨
 - `nvidia-smi` 명령어로 GPU 확인 가능
 
-### 2. .env 파일 설정
+### 2. 레포 클론
+```bash
+mkdir -p ~/바탕화면/host/40002
+cd ~/바탕화면/host/40002
+git clone https://github.com/gupsa-corp/plobin-api-stt-v251201.git
+```
+
+### 3. .env 파일 설정
 ```bash
 cd ~/바탕화면/host/40002/plobin-api-stt-v251201/stt-whisperlivekit
 cat > .env << 'EOF'
@@ -19,12 +28,12 @@ SERVICE_PORT=40002
 EOF
 ```
 
-### 3. Docker 컨테이너 실행
+### 4. Docker 컨테이너 실행
 ```bash
 sudo docker compose up -d
 ```
 
-### 4. 상태 확인
+### 5. 상태 확인
 ```bash
 # 로그 확인
 sudo docker logs -f stt-whisperlivekit
