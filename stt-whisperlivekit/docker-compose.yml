@@ -14,6 +14,7 @@ services:
     volumes:
       # 모델 및 캐시 영속성
       - huggingface-cache:/root/.cache/huggingface/hub
+      - whisper-cache:/root/.cache/whisper
       - stt-models:/app/models
       - stt-logs:/app/logs
       # 소스 코드 개발 모드 (운영시 제거 가능)
@@ -56,6 +57,12 @@ volumes:
       type: none
       o: bind
       device: ${PWD}/../volumes/huggingface-cache
+  whisper-cache:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${PWD}/../volumes/whisper-cache
   stt-models:
     driver: local
     driver_opts:
