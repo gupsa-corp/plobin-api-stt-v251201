@@ -4,6 +4,7 @@ from time import time, sleep
 import math
 import logging
 import traceback
+from argparse import Namespace
 from whisperlivekit.timed_objects import ASRToken, Silence, Line, FrontData, State, Transcript, ChangeSpeaker
 from whisperlivekit.core import TranscriptionEngine, online_factory, online_diarization_factory, online_translation_factory
 from whisperlivekit.silero_vad_iterator import FixedVADIterator
@@ -47,14 +48,18 @@ class AudioProcessor:
     
     def __init__(self, **kwargs):
         """Initialize the audio processor with configuration, models, and state."""
-        
+
         if 'transcription_engine' in kwargs and isinstance(kwargs['transcription_engine'], TranscriptionEngine):
             models = kwargs['transcription_engine']
         else:
             models = TranscriptionEngine(**kwargs)
-        
+
         # Audio processing settings
-        self.args = models.args
+        self.args = Namespace(**vars(models.args))  # 복사본 생성 (원본 보호)
+
+        # 언어 오버라이드 적용
+        if kwargs.get('language_override'):
+            self.args.lan = kwargs['language_override']
         self.sample_rate = 16000
         self.channels = 1
         self.samples_per_sec = int(self.sample_rate * self.args.min_chunk_size)

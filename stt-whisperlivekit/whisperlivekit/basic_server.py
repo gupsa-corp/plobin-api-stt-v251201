@@ -107,10 +107,11 @@ async def handle_websocket_results(websocket, results_generator):
 
 
 @app.websocket("/asr")
-async def websocket_endpoint(websocket: WebSocket):
+async def websocket_endpoint(websocket: WebSocket, language: str = None):
     global transcription_engine
     audio_processor = AudioProcessor(
         transcription_engine=transcription_engine,
+        language_override=language,
     )
     await websocket.accept()
     logger.info("WebSocket connection opened.")
