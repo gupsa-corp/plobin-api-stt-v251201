@@ -11,9 +11,9 @@ class VADIterator:
     def __init__(
         self,
         model,
-        threshold: float = 0.5,
+        threshold: float = 0.3,  # 0.5에서 0.3으로 낮춤 (더 민감하게 음성 감지)
         sampling_rate: int = 16000,
-        min_silence_duration_ms: int = 500,  # makes sense on one recording that I checked
+        min_silence_duration_ms: int = 300,  # 500에서 300으로 낮춤 (더 빠르게 무음 감지)
         speech_pad_ms: int = 100,  # same
     ):
         """

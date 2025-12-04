@@ -1,9 +1,9 @@
 from whisperlivekit.timed_objects import ASRToken
 import re
 
-MIN_SILENCE_DURATION = 4 #in seconds
-END_SILENCE_DURATION = 8 #in seconds. you should keep it important to not have false positive when the model lag is important
-END_SILENCE_DURATION_VAC = 3 #VAC is good at detecting silences, but we want to skip the smallest silences
+MIN_SILENCE_DURATION = 1.5 #in seconds (기존 4초에서 1.5초로 변경)
+END_SILENCE_DURATION = 4 #in seconds (기존 8초에서 4초로 변경)
+END_SILENCE_DURATION_VAC = 1.5 #VAC is good at detecting silences (기존 3초에서 1.5초로 변경)
 
 def blank_to_silence(tokens):
     full_string = ''.join([t.text for t in tokens])

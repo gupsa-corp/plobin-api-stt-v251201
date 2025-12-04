@@ -113,11 +113,22 @@ def format_output(state, silence, current_time, args, sep):
         previous_speaker = token.corrected_speaker  
 
     previous_speaker = 1
-    
+    after_silence = False
+
+    logger.warning(f"[DEBUG format_output] tokens count: {len(tokens)}")
+    for i, t in enumerate(tokens[:5]):
+        logger.warning(f"[DEBUG format_output] token[{i}]: start={t.start}, end={t.end}, text={t.text[:20] if t.text else ''}, speaker={t.speaker}")
+
     lines = []
     for token in tokens:
-        if int(token.corrected_speaker) != int(previous_speaker):
+        # 무음 구간 후에는 새 라인으로 분리
+        if token.speaker == -2:
+            after_silence = True
+            continue  # 무음 토큰은 라인에 추가하지 않음
+
+        if int(token.corrected_speaker) != int(previous_speaker) or after_silence:
             lines.append(new_line(token))
+            after_silence = False
         else:
             append_token_to_last_line(lines, sep, token)
 

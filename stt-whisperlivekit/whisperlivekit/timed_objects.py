@@ -131,11 +131,14 @@ class Line(TimedText):
     translation: str = ''
     
     def to_dict(self):
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.warning(f"[DEBUG] Line.to_dict: start={self.start}, end={self.end}")
         _dict = {
             'speaker': int(self.speaker) if self.speaker != -1 else 1,
             'text': self.text,
-            'start': format_time(self.start),
-            'end': format_time(self.end),
+            'start': round(float(self.start), 1) if self.start is not None else 0,
+            'end': round(float(self.end), 1) if self.end is not None else 0,
         }
         if self.translation:
             _dict['translation'] = self.translation
@@ -155,9 +158,16 @@ class FrontData():
     remaining_time_diarization: float = 0.
     
     def to_dict(self):
+        import logging
+        logger = logging.getLogger(__name__)
+        lines_data = []
+        for line in self.lines:
+            if line.text or line.speaker == -2:
+                logger.warning(f"[DEBUG FrontData] line: start={line.start}, end={line.end}, text={line.text[:30] if line.text else ''}")
+                lines_data.append(line.to_dict())
         _dict = {
             'status': self.status,
-            'lines': [line.to_dict() for line in self.lines if (line.text or line.speaker == -2)],
+            'lines': lines_data,
             'buffer_transcription': self.buffer_transcription,
             'buffer_diarization': self.buffer_diarization,
             'remaining_time_transcription': self.remaining_time_transcription,

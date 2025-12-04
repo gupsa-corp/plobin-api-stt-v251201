@@ -595,11 +595,10 @@ class PaddedAlignAttWhisper:
 
         timestamped_words = []
         timestamp_idx = 0
+        current_timestamp = self.global_time_offset  # 기본값 설정
         for word, word_tokens in zip(split_words, split_tokens):
-            try:
+            if timestamp_idx < len(l_absolute_timestamps):
                 current_timestamp = l_absolute_timestamps[timestamp_idx]
-            except:
-                pass
             timestamp_idx += len(word_tokens)
 
             timestamp_entry = ASRToken(

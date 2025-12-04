@@ -270,7 +270,12 @@ class AudioProcessor:
 
                 self.transcription.insert_audio_chunk(pcm_array, stream_time_end_of_current_pcm)
                 new_tokens, current_audio_processed_upto = await asyncio.to_thread(self.transcription.process_iter)
-                
+
+                logger.warning(f"[DEBUG transcription] new_tokens count: {len(new_tokens)}, audio_processed_upto: {current_audio_processed_upto}")
+                if new_tokens:
+                    for i, t in enumerate(new_tokens[:3]):
+                        logger.warning(f"[DEBUG transcription] token[{i}]: start={t.start}, end={t.end}, text='{t.text}'")
+
                 _buffer_transcript = self.transcription.get_buffer()
                 buffer_text = _buffer_transcript.text
 
@@ -290,6 +295,10 @@ class AudioProcessor:
                 candidate_end_times.append(current_audio_processed_upto)
                 
                 async with self.lock:
+                    # 중복 토큰 필터링: 시작 시간이 이전 토큰의 끝 시간보다 작으면 중복으로 간주
+                    if new_tokens and self.tokens:
+                        last_end = self.tokens[-1].end if self.tokens else 0
+                        new_tokens = [t for t in new_tokens if t.start >= last_end - 0.1]
                     self.tokens.extend(new_tokens)
                     self.buffer_transcription = _buffer_transcript
                     self.end_buffer = max(candidate_end_times)
